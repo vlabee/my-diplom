@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# Next.js
+.next/
+
+# logs
+npm-debug.log*
+
+# env
+.env
+.env.local
+
+# build
+dist/
+build/
+
+# prisma
+backend/prisma/dev.db
+
+# OS
+.DS_Store
+Thumbs.db

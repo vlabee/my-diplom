@@ -1,0 +1,136 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  BUYER
+  SELLER
+  ADMIN
+}
+
+enum PartStatus {
+  DRAFT
+  ACTIVE
+  RESERVED
+  SOLD
+  BLOCKED
+}
+
+enum OrderStatus {
+  CREATED
+  CONFIRMED
+  PAID
+  SHIPPED
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id           Int        @id @default(autoincrement())
+  fullName     String
+  email        String     @unique
+  passwordHash String
+  phone        String?
+  role         UserRole   @default(BUYER)
+  createdAt    DateTime   @default(now())
+  parts        Part[]     @relation("SellerParts")
+  buyerOrders  Order[]    @relation("BuyerOrders")
+  sellerOrders Order[]    @relation("SellerOrders")
+  favorites    Favorite[]
+  cartItems    CartItem[]
+  reviews      Review[]
+}
+
+model Category {
+  id       Int        @id @default(autoincrement())
+  name     String     @unique
+  parts    Part[]
+}
+
+model Part {
+  id          Int        @id @default(autoincrement())
+  sellerId    Int
+  categoryId  Int
+  title       String
+  description String
+  brand       String
+  model       String
+  yearFrom    Int?
+  yearTo      Int?
+  condition   String
+  price       Decimal    @db.Decimal(10, 2)
+  city        String
+  vinCode     String?
+  status      PartStatus @default(ACTIVE)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  seller      User       @relation("SellerParts", fields: [sellerId], references: [id])
+  category    Category   @relation(fields: [categoryId], references: [id])
+  images      PartImage[]
+  orders      Order[]
+  favorites   Favorite[]
+  cartItems   CartItem[]
+}
+
+model PartImage {
+  id       Int     @id @default(autoincrement())
+  partId   Int
+  imageUrl String
+  isMain   Boolean @default(false)
+  part     Part    @relation(fields: [partId], references: [id], onDelete: Cascade)
+}
+
+model Favorite {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  partId    Int
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  part      Part     @relation(fields: [partId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, partId])
+}
+
+model CartItem {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  partId    Int
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  part      Part     @relation(fields: [partId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, partId])
+}
+
+model Order {
+  id         Int         @id @default(autoincrement())
+  buyerId    Int
+  sellerId   Int
+  partId     Int
+  quantity   Int         @default(1)
+  totalPrice Decimal     @db.Decimal(10, 2)
+  status     OrderStatus @default(CREATED)
+  paymentMethod String?  @default("demo-card")
+  deliveryAddress String?
+  createdAt  DateTime    @default(now())
+  buyer      User        @relation("BuyerOrders", fields: [buyerId], references: [id])
+  seller     User        @relation("SellerOrders", fields: [sellerId], references: [id])
+  part       Part        @relation(fields: [partId], references: [id])
+}
+
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  authorId  Int
+  rating    Int      @default(5)
+  comment   String
+  createdAt DateTime @default(now())
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+}

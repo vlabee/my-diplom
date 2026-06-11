@@ -1,0 +1,12 @@
+import { CreditCard, PackageCheck, PhoneCall, Truck } from 'lucide-react';
+
+const steps = [
+  ['1', 'Заказ', 'Покупатель добавляет товар в корзину и указывает способ получения.'],
+  ['2', 'Подтверждение', 'Продавец получает заявку и уточняет наличие, состояние и сроки.'],
+  ['3', 'Доставка', 'Заказ передаётся в доставку или готовится к самовывозу.'],
+  ['4', 'Оплата', 'В дипломном проекте оплата работает в демонстрационном режиме.'],
+];
+
+export default function DeliveryPage() {
+  return <main className="mx-auto max-w-7xl px-4 py-10"><h1 className="text-4xl font-black">Доставка и оплата</h1><p className="mt-3 max-w-3xl text-slate-600">Раздел описывает условия получения запчастей, способы оплаты и порядок оформления заказа на площадке VBS parts.</p><section className="mt-8 rounded-[2rem] border bg-white p-8 shadow-sm"><h2 className="text-2xl font-black">Условия доставки</h2><p className="mt-3 leading-7 text-slate-600">Доставка осуществляется по городу и области. Сроки зависят от удалённости адреса, наличия товара на складе и способа получения. Также возможен самовывоз со склада продавца после подтверждения заказа.</p><div className="mt-8 grid gap-5 md:grid-cols-4">{steps.map(([n,t,d]) => <div key={n} className="rounded-3xl border bg-slate-50 p-5 text-center"><div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 font-black text-white">{n}</div><h3 className="font-black">{t}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{d}</p></div>)}</div></section><section className="mt-8 grid gap-5 md:grid-cols-3"><div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200"><Truck className="mb-4 text-emerald-600"/><h3 className="text-xl font-black">Доставка</h3><p className="mt-2 text-sm leading-6 text-slate-600">Курьерская доставка, транспортная компания или самовывоз.</p></div><div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200"><CreditCard className="mb-4 text-emerald-600"/><h3 className="text-xl font-black">Демо-оплата</h3><p className="mt-2 text-sm leading-6 text-slate-600">Форма оплаты имитирует успешную оплату без подключения платёжного шлюза.</p></div><div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200"><PhoneCall className="mb-4 text-emerald-600"/><h3 className="text-xl font-black">Согласование</h3><p className="mt-2 text-sm leading-6 text-slate-600">Продавец может уточнить состояние детали и удобное время передачи.</p></div></section></main>
+}
